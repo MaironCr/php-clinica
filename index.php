@@ -1,29 +1,27 @@
 <?php
 
-use Luizlins\Projeto01\Modulos\Medico;
-use Luizlins\Projeto01\Modulos\Paciente;
-use Luizlins\Projeto01\Modulos\Consulta;
-use Luizlins\Projeto01\Configuracoes\Telefone;
+use Luizlins\Projeto01\Dominio\Modulos\Medico;
+use Luizlins\Projeto01\Dominio\Modulos\Paciente;
+use Luizlins\Projeto01\Dominio\Modulos\Consulta;
 
 require_once "./vendor/autoload.php";
 
 $medico = new Medico(
+    null,
     "CRM/PI 24546",
     "Luiz Lins",
-    "Oftomologista"
+    "Oftalmologista"
 );
-
-$telefone = new Telefone("86999920976");
 
 $dataNascimento = new DateTimeImmutable("1985-10-27");
 $paciente = new Paciente(
-    "006 237 863 54",
+    "529.982.247-25",
     "Maria Antonia",
-    [$telefone, $telefone, $telefone, $telefone],
+    ["(86) 99992-0976"],
     $dataNascimento
 );
 
-$dataConsulta = new DateTimeImmutable("2026-03-01 13:00"); 
+$dataConsulta = new DateTimeImmutable("2026-03-01 13:00");
 $consulta = new Consulta(
     $medico,
     $paciente,
